@@ -1,47 +1,41 @@
-# Kaggle Machine Learning Collection 🏆
+# Machine learning experiments on Kaggle and course datasets
 
-This repository contains my solutions and experiments for various Kaggle competitions. The projects are organized by task type, focusing on end-to-end Machine Learning pipelines—from raw data to final predictions.
+I built scikit-learn pipelines for classification, regression and clustering. The two regression projects compare **81 random forest configurations each** on datasets with missing values and a mix of numeric, ordinal and categorical features.
 
-## 📂 Repository Structure
+![Median validation R² rose from 0.794 to 0.836 to 0.837 in challenge 1 and from 0.641 to 0.765 to 0.777 in challenge 2 as maximum tree depth increased from 10 to 20 to unlimited.](validation-by-depth.svg)
 
-I've organized my work into categories based on the nature of the problem:
+Increasing the depth limit from 10 to 20 made the biggest difference on both datasets. In challenge 2, median validation R² rose from **0.641 to 0.765**. Removing the limit brought it to **0.777**.
 
-* **/Classification**: Projects involving binary or multi-class targets (e.g., Titanic, Heart Disease, Fraud Detection).
-* **/Regression**: Projects focused on predicting continuous values (e.g., House Prices, Sales Forecasting).
-* **/Computer-Vision**: Image classification and object detection tasks.
-* **/NLP**: Text classification, sentiment analysis, and NER.
+## Held-out results
 
----
+| Experiment | Labeled rows | Configurations | Test score | Training script |
+|---|---:|---:|---:|---|
+| [Regression 1](Regression/Regression_pipeline_challenge_1/explore.ipynb) | 5,712 | 81 | R² **0.833** | [200 trees](Regression/Regression_pipeline_challenge_1/main.py) |
+| [Regression 2](Regression/Regression_pipeline_challenge_2/code.ipynb) | 6,000 | 81 | R² **0.809** | [300 trees](Regression/Regression_pipeline_challenge_2/main.py) |
+| [Titanic survival](Classification/titanic/code.ipynb) | 891 | 108 | F1 **0.739** | [100 trees](Classification/titanic/main.py) |
 
-## 🚀 Projects Summary
+The three notebooks above reserve 20% of the labeled rows for testing. I fit preprocessing and the model on 60%, selected hyperparameters on 20%, then refit the chosen pipeline on the combined 80%. The table reports local test scores from one split with `random_state=42`. The scripts use all labeled rows to generate predictions.
 
-| Project Name | Category | Key Techniques | Status |
-| :--- | :--- | :--- | :--- |
-| [Titanic Survival](./Classification/titanic) | Classification | Random Forest | Completed |
-| [Exam_Q](./Regression/Regression_pipeline_challenge_1) | Regression | Preprocessing | Pipeline | competed |
-| [MNIST](./Classification/MNIST) | Pipeline | Completed |
+## More experiments
 
----
+| Project | What to look for |
+|---|---|
+| [Credit card segmentation](Clustring/Mall%20Customer%20Segmentation/Credit_card.ipynb) | Compared 2–10 clusters for 8,950 customers. Three gave the highest silhouette score (0.251). A two-component PCA plot shows where the groups overlap. |
+| [Wine clustering](Clustring/wine/code.ipynb) | Compared inertia and silhouette scores, then projected 178 samples onto two principal components. |
+| [Mall customers](Clustring/Mall%20Customer%20Segmentation/Mall_customer.ipynb) | Grouped 200 shoppers using four features and plotted age against income for each segment. |
+| [Italian company records](Classification/Italian_Companies/README.md) | Used address parsing and province mappings to reduce missing city, province and region values from 145 to 71 across 500 records. Flagged 25 records for review. |
+| [Iris](Classification/iris-classification-challenge/main.py) · [MNIST](Classification/MNIST/main.py) | Compared 27 forest configurations on Iris and trained a 200-tree classifier for handwritten digits. MNIST requires a separate `mnist_train.csv`. |
 
-## 🛠️ Tools & Tech Stack
+## Run the Titanic example
 
-* **Languages:** Python
-* **Libraries:** Pandas, NumPy, Scikit-Learn
-* **Optimization:** Optuna (Hyperparameter Tuning)
-* **Environment:** Jupyter Notebooks / Kaggle Kernels 
+From the repository root in a fresh Python environment, run the following commands. The script reads the included train and test files and overwrites `Classification/titanic/submission.csv`.
 
----
+```bash
+python -m pip install numpy "pandas>=2,<3" scikit-learn
+cd Classification/titanic
+python main.py
+```
 
-## 📈 Methodology
+For the model search and test score, open the [Titanic notebook](Classification/titanic/code.ipynb). Run each notebook from its own directory so its relative data paths resolve.
 
-For every competition, I follow a systematic approach:
-1. **EDA:** Visualizing distributions, correlations, and missing data.
-2. **Preprocessing:** Handling outliers, encoding categorical variables, and scaling.
-3. **Feature Engineering:** Creating new features to capture underlying patterns. (Sometimes)
-4. **Modeling:** Training baseline models and moving toward complex ensembles.
-5. **Evaluation:** Tuning models based on competition-specific metrics (LogLoss, RMSE, etc.).
-
----
-
-## 📜 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+[MIT license](LICENSE)

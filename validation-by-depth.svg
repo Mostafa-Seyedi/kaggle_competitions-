@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="468" viewBox="0 0 1100 468" role="img" aria-labelledby="title description">
+  <title id="title">Effect of tree depth on random forest validation R²</title>
+  <desc id="description">Median validation R² across 27 configurations at each maximum depth of 10, 20 and unlimited. For challenge 1, the medians are 0.794, 0.836 and 0.837. For challenge 2, the medians are 0.641, 0.765 and 0.777. The ribbons cover the observed minimum and maximum.</desc>
+  <rect width="1100" height="468" rx="18" fill="#F5F9FB"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#122F49">
+    <text x="44" y="52" font-size="31" font-weight="700">How tree depth affected validation R²</text>
+    <text x="44" y="86" font-size="21" fill="#435F76">Each point shows the median of 27 runs. Shading spans the lowest to highest score.</text>
+    <path d="M108 397H856" stroke="#D1DEE5" stroke-width="1.5"/>
+    <text x="90" y="404" text-anchor="end" font-size="20" fill="#456177">0.60</text>
+    <path d="M108 349.15H856" stroke="#D1DEE5" stroke-width="1.5"/>
+    <text x="90" y="356.15" text-anchor="end" font-size="20" fill="#456177">0.65</text>
+    <path d="M108 301.3H856" stroke="#D1DEE5" stroke-width="1.5"/>
+    <text x="90" y="308.3" text-anchor="end" font-size="20" fill="#456177">0.70</text>
+    <path d="M108 253.45H856" stroke="#D1DEE5" stroke-width="1.5"/>
+    <text x="90" y="260.45" text-anchor="end" font-size="20" fill="#456177">0.75</text>
+    <path d="M108 205.6H856" stroke="#D1DEE5" stroke-width="1.5"/>
+    <text x="90" y="212.6" text-anchor="end" font-size="20" fill="#456177">0.80</text>
+    <path d="M108 157.75H856" stroke="#D1DEE5" stroke-width="1.5"/>
+    <text x="90" y="164.75" text-anchor="end" font-size="20" fill="#456177">0.85</text>
+    <text x="159" y="439" text-anchor="middle" font-size="22" font-weight="600">Depth 10</text>
+    <text x="490" y="439" text-anchor="middle" font-size="22" font-weight="600">Depth 20</text>
+    <text x="821" y="439" text-anchor="middle" font-size="22" font-weight="600">No limit</text>
+    <g fill="#1A4265">
+      <polygon points="159,218.64 490,179.38 821,178.14 821,162.37 490,163.05 159,204.14" fill-opacity="0.18"/>
+      <polyline points="159,211.63 490,170.96 821,169.79" stroke="#1A4265" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      <circle cx="159" cy="211.63" r="8" stroke="#F5F9FB" stroke-width="2.5"/>
+      <text x="159" y="190.14" font-size="22" text-anchor="middle" font-weight="700">0.794</text>
+      <circle cx="490" cy="170.96" r="8" stroke="#F5F9FB" stroke-width="2.5"/>
+      <text x="490" y="149.05" font-size="22" text-anchor="middle" font-weight="700">0.836</text>
+      <circle cx="821" cy="169.79" r="8" stroke="#F5F9FB" stroke-width="2.5"/>
+      <text x="821" y="148.37" font-size="22" text-anchor="middle" font-weight="700">0.837</text>
+      <text x="880" y="177.79" font-size="24" font-weight="700">Challenge 1</text>
+    </g>
+    <g fill="#007C73">
+      <polygon points="159,381.77 490,263.97 821,246.54 821,221.34 490,229.59 159,345.75" fill-opacity="0.18"/>
+      <polyline points="159,357.66 490,239.57 821,227.34" stroke="#007C73" stroke-width="4" fill="none" stroke-linejoin="round"/>
+      <circle cx="159" cy="357.66" r="8" stroke="#F5F9FB" stroke-width="2.5"/>
+      <text x="159" y="326" font-size="22" text-anchor="middle" font-weight="700">0.641</text>
+      <circle cx="490" cy="239.57" r="8" stroke="#F5F9FB" stroke-width="2.5"/>
+      <text x="490" y="290.97" font-size="22" text-anchor="middle" font-weight="700">0.765</text>
+      <circle cx="821" cy="227.34" r="8" stroke="#F5F9FB" stroke-width="2.5"/>
+      <text x="821" y="273.54" font-size="22" text-anchor="middle" font-weight="700">0.777</text>
+      <text x="880" y="235.34" font-size="24" font-weight="700">Challenge 2</text>
+    </g>
+  </g>
+</svg>
